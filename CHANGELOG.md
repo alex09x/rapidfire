@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.1
+
+Documentation and package metadata only; the code is unchanged from 0.2.0.
+
+- Start the crate documentation with a one-sentence summary that covers both the
+  MPMC and the MPSC API, so docs.rs shows it as the page description. Link both
+  APIs and the 0.2.0 fleet report from the crate root.
+- Drop wording that the 0.2.0 measurements do not support: "ultra low-latency",
+  "every nanosecond counts", "zero-cost" sleep and wake, and a "drop-in"
+  `async-channel` API. The API follows the core of `async-channel`.
+- Add `homepage` and `documentation` to the package metadata, list `mpmc` and
+  `mpsc` among the keywords, and name the author in full.
+- README: say what the channels are in the opening sentence and link the project
+  page and the design article. CITATION.cff: both licenses, MIT and Apache-2.0.
+
 ## 0.2.0
 
 - Add `mpsc::bounded` and `mpsc::unbounded` for many producers and exactly one

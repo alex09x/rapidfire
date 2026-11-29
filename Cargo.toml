@@ -1,13 +1,15 @@
 [package]
 name = "rapidfire"
-authors = ["alex09x <alex@prod.codes>"]
-version = "0.2.0"
+authors = ["Alexander Panasenko <alex@prod.codes>"]
+version = "0.2.1"
 edition = "2021"
 description = "Zero-dependency async MPMC and MPSC channels with a lock-free queue and receive batching"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/alex09x/rapidfire"
+homepage = "https://prod.codes/projects/rapidfire/"
+documentation = "https://docs.rs/rapidfire"
 readme = "README.md"
-keywords = ["channel", "async", "lock-free", "latency", "tokio"]
+keywords = ["channel", "mpmc", "mpsc", "lock-free", "low-latency"]
 categories = ["concurrency", "asynchronous"]
 
 [dependencies]

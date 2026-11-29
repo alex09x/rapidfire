@@ -8,7 +8,10 @@ authors:
     orcid: "https://orcid.org/0009-0003-3569-6490"
     email: alex@prod.codes
 repository-code: "https://github.com/alex09x/rapidfire"
-license: Apache-2.0
+url: "https://prod.codes/projects/rapidfire/"
+license:
+  - MIT
+  - Apache-2.0
 doi: 10.5281/zenodo.23028433
 preferred-citation:
   type: software
@@ -21,5 +24,7 @@ preferred-citation:
   version: 0.2.0
   date-released: "2026-09-16"
   doi: 10.5281/zenodo.23028434
-  license: Apache-2.0
+  license:
+    - MIT
+    - Apache-2.0
   repository-code: "https://github.com/alex09x/rapidfire"

@@ -5,8 +5,9 @@
 [![CI](https://github.com/alex09x/rapidfire/actions/workflows/ci.yml/badge.svg)](https://github.com/alex09x/rapidfire/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 
-Async **MPMC and MPSC channels** for Rust, built for WebSocket fan-in, trading bots
-and other message pipelines. The default build depends only on `std`.
+Async **MPMC and MPSC channels** for Rust with a lock-free queue and receive
+batching, built for WebSocket fan-in, trading bots and other message pipelines.
+The default build depends only on `std`.
 
 Version **0.2.0** adds an exclusive MPSC receiver, ready-message batching and a
 shared lost-wakeup fix. See the [changelog](CHANGELOG.md).
@@ -178,7 +179,11 @@ dropped with the channel.
 
 ## Author
 
-[Alexander Panasenko](https://prod.codes/about/) ([@alex09x](https://github.com/alex09x))
+Written by [Alexander Panasenko](https://prod.codes/about/) ([@alex09x](https://github.com/alex09x)).
+
+- Project page: [prod.codes/projects/rapidfire](https://prod.codes/projects/rapidfire/)
+- Design article: [rapidfire: the channel between a market feed and a decision](https://prod.codes/blog/rapidfire-channel-between-feed-and-decision/)
+  (its measurements are from 0.1.0; current numbers are in the [0.2.0 fleet report](benches/FLEET-0.2.0.md))
 
 ## Citation
 

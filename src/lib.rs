@@ -1,10 +1,27 @@
-//! # rapidfire
+/*
+ * rapidfire — Async MPMC and MPSC channels for Rust
+ * Copyright (c) 2026 Alexander Panasenko
+ *
+ * Contact: alex@prod.codes
+ * Author: https://prod.codes/about/
+ * Project: https://github.com/alex09x/rapidfire
+ * SPDX-License-Identifier: MIT OR Apache-2.0
+ */
+
+//! Async MPMC and MPSC channels for Rust with a lock-free queue and receive batching.
 //!
-//! An ultra low-latency, lock-free, dependency-free async MPMC channel for Rust.
+//! The default build depends only on `std` and works with any executor that polls
+//! standard futures. It is built for message pipelines such as WebSocket fan-in and
+//! market-data multiplexers, where a channel sits on every message's path and message
+//! loss is unacceptable.
 //!
-//! Designed for high-throughput, latency-critical pipelines (trading bots, WebSocket
-//! fan-in, market-data multiplexers) where message loss is unacceptable and every
-//! nanosecond on the hot path counts.
+//! - [`bounded`] and [`unbounded`] create MPMC channels: senders and receivers are
+//!   cloneable, and each message goes to one receiver.
+//! - [`mpsc::bounded`] and [`mpsc::unbounded`] create MPSC channels with one exclusive
+//!   receiver and batched receives through [`mpsc::Receiver::recv_many`].
+//!
+//! Current measurements are in the
+//! [0.2.0 fleet report](https://github.com/alex09x/rapidfire/blob/main/benches/FLEET-0.2.0.md).
 //!
 //! ## Architecture
 //!
@@ -24,15 +41,15 @@
 //!   block, each block's producer header and consumer header (read marks) and the
 //!   rarely written wake-up flags all live on separate lines.  On the hot path the
 //!   only lines that cross cores are the slot lines carrying the values.
-//! - **Zero-cost sleep and wake, no `SeqCst` on the hot path.**  While messages flow
-//!   no lock is taken and no waker is cloned.  A producer only does a `Relaxed` load
-//!   of one read-mostly flag right after its claim; the party that goes to sleep pays
-//!   instead, with one RMW on the other side's index that every later claim
-//!   synchronises with (release-sequence argument, model-checked with loom).
+//! - **The sleeping side pays for wake-up; no `SeqCst` on the hot path.**  While
+//!   messages flow no lock is taken and no waker is cloned.  A producer only does a
+//!   `Relaxed` load of one read-mostly flag right after its claim; the party that goes
+//!   to sleep pays instead, with one RMW on the other side's index that every later
+//!   claim synchronises with (release-sequence argument, model-checked with loom).
 //! - **Cancellation safe.**  Dropping a `Recv`/`Send` future (e.g. in `tokio::select!`)
 //!   removes its waker; no counter leaks.
-//! - **Drop-in API.**  Matches `async-channel`: [`unbounded`], [`bounded`], `send`,
-//!   `recv`, `try_send`, `try_recv`, `close`, counts and lengths.
+//! - **Familiar API.**  Follows the core of `async-channel`: [`unbounded`], [`bounded`],
+//!   `send`, `recv`, `try_send`, `try_recv`, `close`, counts and lengths.
 //!
 //! ## Example
 //!
