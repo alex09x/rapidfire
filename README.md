@@ -187,20 +187,22 @@ Written by [Alexander Panasenko](https://prod.codes/about/) ([@alex09x](https://
 
 ## Citation
 
-If you use `rapidfire` in your research or software, please cite the archived version 0.2.0 release ([DOI: 10.5281/zenodo.23028434](https://doi.org/10.5281/zenodo.23028434)):
+If you use `rapidfire` in your research or software, please cite the archived version 0.2.1 release ([DOI: 10.5281/zenodo.24646806](https://doi.org/10.5281/zenodo.24646806)):
 
 ```bibtex
-@software{panasenko_2026_23028434,
+@software{panasenko_2026_24646806,
   author       = {Panasenko, Alexander},
-  title        = {rapidfire: Lock-free asynchronous MPMC channel for Rust},
-  month        = sep,
+  title        = {rapidfire: async MPMC and MPSC channels for Rust},
+  month        = nov,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {0.2.0},
-  doi          = {10.5281/zenodo.23028434},
-  url          = {https://doi.org/10.5281/zenodo.23028434}
+  version      = {0.2.1},
+  doi          = {10.5281/zenodo.24646806},
+  url          = {https://doi.org/10.5281/zenodo.24646806}
 }
 ```
+
+All archived versions: [10.5281/zenodo.23028433](https://doi.org/10.5281/zenodo.23028433).
 
 ## License
 
