@@ -184,6 +184,8 @@ Written by [Alexander Panasenko](https://prod.codes/about/) ([@alex09x](https://
 - Project page: [prod.codes/projects/rapidfire](https://prod.codes/projects/rapidfire/)
 - Design article: [rapidfire: the channel between a market feed and a decision](https://prod.codes/blog/rapidfire-channel-between-feed-and-decision/)
   (its measurements are from 0.1.0; current numbers are in the [0.2.0 fleet report](benches/FLEET-0.2.0.md))
+- How-to: [Batched receives from many async producers in Rust](https://prod.codes/blog/batched-receives-from-many-async-producers-in-rust/)
+  (Tokio's `recv_many`, a drain helper for any channel, and `rapidfire::mpsc`)
 
 ## Citation
 
