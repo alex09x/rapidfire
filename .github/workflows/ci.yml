@@ -23,29 +23,41 @@ jobs:
       matrix:
         os: [ubuntu-latest, ubuntu-24.04-arm, macos-15]
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      actions: write # the save step deletes superseded caches
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+      - uses: alex09x/mitts@v0
       - name: fmt
-        run: cargo fmt --all -- --check
+        run: mitts fmt --all -- --check
       - name: clippy (lib + tests)
-        run: cargo clippy --lib --tests -- -D warnings
+        run: mitts clippy --lib --tests -- -D warnings
       - name: test
-        run: cargo test
+        run: mitts test
       - name: test with 3-slot blocks
-        run: cargo test
+        run: mitts test
         env:
           RUSTFLAGS: --cfg fcrs_small_blocks
       - name: stress tests, release, 3-slot blocks
-        run: cargo test --release --lib threads_
+        run: mitts test --release --lib threads_
         env:
           RUSTFLAGS: --cfg fcrs_small_blocks
       - name: benchmark harness smoke (quick mode)
-        run: cargo test --release --bench raw_bench -- --nocapture
+        run: mitts test --release --bench raw_bench -- --nocapture
         env:
           FCRS_RAW_BENCH: "1"
+      # This job saves the only Linux x86-64 cache, so it also builds what the loom job needs.
+      - name: build loom models for the shared cache
+        if: matrix.os == 'ubuntu-latest'
+        run: mitts test --no-run --release --features loom --test loom --test mpsc_loom
+      - uses: alex09x/mitts/save@v0
+        if: always()
+        with:
+          delete-superseded: 'true'
 
   loom:
     name: loom model checks
@@ -53,7 +65,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo test --release --features loom --test loom --test mpsc_loom
+      - uses: alex09x/mitts@v0
+      - run: mitts test --release --features loom --test loom --test mpsc_loom
 
   miri:
     name: miri (unsafe core)
@@ -63,6 +76,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@nightly
         with:
           components: miri
+      # Mitts has no miri command, so this job stays on cargo miri.
       - run: cargo miri setup
       - run: cargo miri test --lib -- --skip threads_
         env:
@@ -80,8 +94,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+      - uses: alex09x/mitts@v0
       - name: full harness
-        run: cargo test --release --bench raw_bench -- --nocapture | tee raw_bench.txt
+        run: mitts test --release --bench raw_bench -- --nocapture | tee raw_bench.txt
         env:
           FCRS_RAW_BENCH_FULL: "1"
           FCRS_RAW_BENCH_ARGS: "--json"
